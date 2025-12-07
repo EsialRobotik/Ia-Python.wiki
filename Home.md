@@ -33,7 +33,7 @@ L'organisation du projet est pensée pour séparer clairement les différentes r
 *   **Les Tests (`ia/test.py`)**
     Le fichier `ia/test.py` est un script de test polyvalent qui permet de valider unitairement et indépendamment chaque composant matériel ou logiciel du robot. De la vérification d'un servomoteur au test d'une séquence d'actions complexe, ce script est fondamental pour assurer la fiabilité du robot avant un match.
 
-# Architecture du Cœur de l'IA (`ia/`)
+# Architecture du Cœur de l'IA
 
 Le répertoire `ia/` est le véritable cerveau du robot. Il contient toute la logique qui s'exécute sur le Raspberry Pi embarqué et qui est responsable de l'autonomie du robot pendant un match. Son architecture est conçue pour être modulaire, chaque sous-répertoire ayant une responsabilité claire.
 
