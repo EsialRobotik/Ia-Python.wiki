@@ -116,3 +116,21 @@ Le script `server/Server.py` lance un serveur indépendant qui joue un rôle cen
 Ce répertoire contient un ensemble de scripts Python conçus pour simplifier la création de stratégies de match. Plutôt que d'écrire manuellement des fichiers JSON complexes, le développeur utilise ces scripts pour décrire les objectifs à un plus haut niveau (ex: "aller à la position X,Y", "exécuter la séquence d'actions 'prendre_gobelet'", "marquer 10 points").
 
 L'exécution de ces scripts génère ensuite les fichiers de stratégie au format JSON, qui sont placés dans le répertoire de configuration (`config/`) pour être lus par le `StrategyManager` de l'IA.
+
+# Déploiement Simplifié avec `Makefile` et `.env`
+
+Pour faciliter le déploiement du code sur les robots, le projet utilise un `Makefile` qui automatise l'exécution de scripts de déploiement. La configuration de l'environnement, notamment les informations de connexion aux robots, est gérée via des fichiers d'environnement.
+
+## Cibles de Déploiement du `Makefile`
+
+Le `Makefile` fournit des commandes directes pour déployer le code sur un robot spécifique. Ces commandes se chargent d'exécuter les scripts nécessaires pour la synchronisation du code.
+
+*   `make deploy-princess` : Lance le script de déploiement pour le robot "princess".
+*   `make deploy-pami0` : Lance le script de déploiement pour le robot "pami0".
+
+## Gestion de la Configuration avec les Fichiers `.env`
+
+Chaque commande de déploiement exécute d'abord un script `check_load_env.sh`. Ce script est responsable du chargement des variables d'environnement nécessaires au déploiement, telles que l'adresse IP du robot ou les identifiants de connexion.
+
+Cette approche permet de stocker les informations sensibles et spécifiques à chaque environnement (par exemple, dans des fichiers `.env.princess` ou `.env.pami0`) en dehors des scripts de déploiement. Ainsi, pour déployer le code, il suffit de s'assurer que le fichier d'environnement correspondant au robot cible est correctement configuré avant de lancer la commande `make` appropriée.
+
