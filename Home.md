@@ -89,3 +89,30 @@ Le paramètre {mode} spécifie le composant à tester. Voici quelques-uns des mo
 * pullcord, color, lidar : Pour tester les capteurs et périphériques correspondants.
 
 Les autres paramètres (annee, robot, log_level) sont identiques à ceux du lancement en mode match.
+
+# Configuration, Communication et Stratégie
+
+Au-delà du cœur de l'IA, plusieurs composants clés permettent la flexibilité, la supervision et la définition du comportement du robot.
+
+## Le Système de Configuration (`config/`)
+
+Le répertoire `config/` est fondamental pour l'adaptabilité du projet. Il externalise tous les paramètres variables dans des fichiers JSON, ce qui permet de modifier le comportement du robot sans toucher au code source. L'organisation `config/ANNEE/ROBOT/` (ex: `config/2025/princess/`) assure que chaque robot possède une configuration adaptée aux règles de l'année et à ses spécificités matérielles.
+
+On y trouve notamment :
+* Les paramètres de l'asservissement (valeurs PID, dimensions du robot).
+* Les définitions des séquences d'actions.
+* Les stratégies de match.
+* Le mapping des broches (pins) pour les capteurs et actuateurs.
+
+## Le Serveur de Communication (`server/`)
+
+Le script `server/Server.py` lance un serveur indépendant qui joue un rôle central dans l'écosystème multi-robots. Ses responsabilités sont :
+*   **Communication inter-robot** : Permettre aux robots d'échanger des informations stratégiques, comme la position ou les objectifs déjà réalisés.
+*   **Centralisation des logs** : Agréger les logs de tous les robots en un seul flux pour faciliter le débogage et l'analyse post-match.
+*   **Interface pour simulateur** : Fournir un point d'accès pour qu'un simulateur puisse suivre en temps réel l'état et les actions des robots.
+
+## La Définition de Stratégie (`strategy/`)
+
+Ce répertoire contient un ensemble de scripts Python conçus pour simplifier la création de stratégies de match. Plutôt que d'écrire manuellement des fichiers JSON complexes, le développeur utilise ces scripts pour décrire les objectifs à un plus haut niveau (ex: "aller à la position X,Y", "exécuter la séquence d'actions 'prendre_gobelet'", "marquer 10 points").
+
+L'exécution de ces scripts génère ensuite les fichiers de stratégie au format JSON, qui sont placés dans le répertoire de configuration (`config/`) pour être lus par le `StrategyManager` de l'IA.
