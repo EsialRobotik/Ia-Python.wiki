@@ -54,3 +54,38 @@ L'API est la couche de communication de bas niveau qui fait le pont entre le cod
 Ces deux répertoires sont au cœur du contrôle des mouvements du robot.
 * `asservissement` : Contient la logique de contrôle en boucle fermée de la position et de l'orientation du robot. Il reçoit des consignes de déplacement (avancer, tourner) et les traduit en commandes pour les moteurs des roues.
 * `pathfinding` : Calcule la trajectoire optimale pour que le robot atteigne une destination en évitant les obstacles (autres robots, éléments de jeu). Le projet utilise notamment un algorithme A* pour cette tâche.
+
+# Lancement et Tests
+
+Cette section décrit comment lancer l'intelligence artificielle en conditions de match et comment utiliser le script de test pour valider les différents composants du robot.
+
+## Lancer l'IA en mode match
+
+Le point d'entrée pour démarrer le robot en mode match est le script `ia/main.py`. Il initialise tous les managers, charge la configuration et la stratégie, puis démarre la boucle principale de l'IA.
+
+La commande pour lancer l'IA est la suivante :
+```bash
+python ia/main.py {annee} {robot} {log_level}
+```
+* {annee} : L'année de la coupe (ex: 2025), qui doit correspondre à un répertoire dans config/.
+* {robot} : Le nom du robot (ex: princess), qui doit avoir une configuration définie pour l'année choisie.
+* {log_level} : Le niveau de verbosité des logs (ex: INFO, DEBUG).
+
+## Utiliser le script de test (ia/test.py)
+
+Le script ia/test.py est un outil essentiel pour le débogage. Il permet de tester de manière isolée chaque module logiciel ou matériel, sans avoir à lancer l'intégralité de l'IA.
+
+La commande pour utiliser le script de test est :
+```bash
+python ia/test.py {mode} {annee} {robot} {log_level}
+```
+
+Le paramètre {mode} spécifie le composant à tester. Voici quelques-uns des modes disponibles, la liste exhaustive se trouve dans la classe et le README :
+* ax12 : Pour tester les servomoteurs.
+* asserv : Pour valider le bon fonctionnement de l'asservissement.
+* pathfinding : Pour tester l'algorithme de recherche de chemin.
+* actions : Pour lancer une séquence d'actions spécifique depuis la console.
+* strategy : Pour vérifier le déroulement d'une stratégie sans interaction matérielle.
+* pullcord, color, lidar : Pour tester les capteurs et périphériques correspondants.
+
+Les autres paramètres (annee, robot, log_level) sont identiques à ceux du lancement en mode match.
