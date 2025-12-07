@@ -25,11 +25,12 @@ L'organisation du projet est pensée pour séparer clairement les différentes r
     Ce répertoire est la clé de la flexibilité du projet. Il contient des fichiers de configuration au format JSON qui décrivent le comportement du robot, ses actions, ses stratégies et ses paramètres techniques. L'arborescence suit une logique `config/ANNEE/ROBOT/` (par exemple, `config/2025/princess/`), ce qui permet d'adapter l'IA aux spécificités du règlement de l'année et aux caractéristiques matérielles de chaque robot, sans jamais modifier le code source.
 
 *   **Le Serveur de Communication (`server/`)**
-    Le répertoire `server/` contient un serveur qui s'exécute en parallèle de l'IA. Son rôle est de permettre à des applications externes (comme un tableau de bord de supervision ou un outil de débogage) de communiquer avec l'IA en temps réel pour suivre son état, lui envoyer des commandes ou visualiser des informations des capteurs.
+    Le répertoire `server/` contient un serveur dont le rôle est multiple : il permet aux différents robots d'échanger des informations entre eux, centralise les logs de chaque machine pour éviter les problèmes de synchronisation et permet à un simulateur de suivre en temps réel l'état des robots.
 
-*   **Le Générateur de Stratégie (`strategy/`)**
-    Ce répertoire héberge un outil en ligne de commande destiné à faciliter la création et l'édition des stratégies de match. Il permet de générer la structure des fichiers de stratégie JSON de manière assistée, garantissant ainsi leur cohérence et réduisant les risques d'erreurs de syntaxe.
+*   **La Définition de Stratégie (`strategy/`)**
+    Ce répertoire contient le code qui permet de décrire de manière simple les objectifs du robot (positions à atteindre, séquences d'actions, calcul des points). Ce code abstrait ensuite cette logique pour générer les fichiers de stratégie au format JSON qui seront utilisés par l'IA.
 
 *   **Les Tests (`ia/test.py`)**
     Le fichier `ia/test.py` est un script de test polyvalent qui permet de valider unitairement et indépendamment chaque composant matériel ou logiciel du robot. De la vérification d'un servomoteur au test d'une séquence d'actions complexe, ce script est fondamental pour assurer la fiabilité du robot avant un match.
+
 
